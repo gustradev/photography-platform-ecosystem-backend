@@ -15,9 +15,23 @@ class User extends Authenticatable implements MustVerifyEmail
     use HasFactory, Notifiable, HasApiTokens, HasRoles;
 
     protected $fillable = [
-        'name',
+        'uuid',
+        'full_name',
+        'display_name',
         'email',
+        'email_verified_at',
         'password',
+        'whatsapp_number',
+        'whatsapp_verified',
+        'whatsapp_verified_at',
+        'profile_photo_url',
+        'language_preference',
+        'currency_preference',
+        'timezone',
+        'role',
+        'status',
+        'last_login_at',
+        'last_login_ip',
     ];
 
     protected $hidden = [
@@ -25,10 +39,12 @@ class User extends Authenticatable implements MustVerifyEmail
         'remember_token',
     ];
 
-    protected function casts(): array
+protected function casts(): array
     {
         return [
             'email_verified_at' => 'datetime',
+            'whatsapp_verified_at' => 'datetime',
+            'last_login_at' => 'datetime',
             'password' => 'hashed',
         ];
     }

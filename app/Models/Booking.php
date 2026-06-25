@@ -38,6 +38,7 @@ class Booking extends Model
         'price_mode',
         'custom_budget_offer_idr',
         'client_initial_offer_idr',
+        'photographer_counter_offer_idr',
         'status',
         'cancellation_reason',
         'cancelled_at',
@@ -71,6 +72,7 @@ class Booking extends Model
         'final_agreed_price_idr' => 'decimal:2',
         'custom_budget_offer_idr' => 'decimal:2',
         'client_initial_offer_idr' => 'decimal:2',
+        'photographer_counter_offer_idr' => 'decimal:2',
     ];
 
     public function client()
@@ -132,5 +134,9 @@ class Booking extends Model
     {
         return $this->belongsTo(HotelReferral::class);
     }
-}
+
+    public function latestOffer(): ?BookingNegotiation
+    {
+        return $this->negotiations()->latest()->first();
+    }
 }

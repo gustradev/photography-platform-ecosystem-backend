@@ -8,6 +8,7 @@
 /vendor
 .env
 .env.backup
+.env.testing
 .env.production
 .phpactor.json
 .phpunit.result.cache
@@ -21,3 +22,7 @@ yarn-error.log
 /.nova
 /.vscode
 /.zed
+/database/*.sqlite
+/database/*.sqlite3
+/storage/logs/*.log
+/backups
